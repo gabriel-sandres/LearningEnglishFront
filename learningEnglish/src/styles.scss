@@ -1,0 +1,29 @@
+@use './reset.scss' as *;
+
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+:root {
+    --pop: "Poppins", sans-serif;
+    --mer: "Merriweather", sans-serif;
+    --rob: "Roboto", sans-serif;
+    --lat: "Lato", sans-serif;
+
+    --main-color: purple;
+    --black: rgba(20, 20, 20, 1);
+    --white: #FFFFFF;
+}
+
+html, body { height: 100%; }
+
+body {
+  background-color: var(--main-color);
+}
+
+a {
+  text-decoration: none;
+  color: var(--white);
+}
+
+.btn a{
+  cursor: pointer;
+}

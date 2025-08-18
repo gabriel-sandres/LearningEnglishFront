@@ -1,0 +1,27 @@
+import { Routes } from '@angular/router';
+import { HomeComponent } from './pages/home/home.component';
+import { NotFoundComponent } from './pages/not-found/not-found.component';
+
+export const routes: Routes = [
+
+  {
+    path:'',
+    redirectTo:'/home',
+    pathMatch:'full'
+  },
+  {
+    path:'home',
+    component: HomeComponent
+  },
+  { path: 'login',
+    loadComponent: () =>  import('./pages/login/login.component').then(c => c.LoginComponent)
+  },
+  { path: 'register',
+    loadComponent: () =>  import('./pages/register/register.component').then(c => c.RegisterComponent)
+  },
+
+  // 404 route
+  { path: 'not-found', component: NotFoundComponent },
+  { path: '**', redirectTo: '/not-found' },
+
+];

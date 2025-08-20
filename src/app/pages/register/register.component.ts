@@ -1,11 +1,98 @@
-import { Component } from '@angular/core';
-
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { UserRegisterPayload } from '../../shared/types/User';
+import { Router, RouterLink } from '@angular/router';
+import { MatCardModule } from '@angular/material/card';
+import { CommonModule } from '@angular/common';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { hasFormError } from '../../shared/utils/hasFormError';
+import { ToasterService } from '../../core/services/swal/toaster.service';
+import { AuthService } from '../../core/services/auth/auth.service';
+import { matchFieldsValidator } from '../../shared/validators/matchFields.validator';
 @Component({
   selector: 'app-register',
-  imports: [],
+  imports: [
+    RouterLink,
+    ReactiveFormsModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatIconModule,
+    CommonModule,
+    ReactiveFormsModule
+  ],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss'
 })
-export class RegisterComponent {
+export class RegisterComponent implements OnInit{
 
-}
+  hideLeft = signal(true);
+  hideRight = signal(true);
+  registerForm!: FormGroup;
+  hasFormError = hasFormError;
+  toast = inject(ToasterService);
+  authService = inject(AuthService);
+  router = inject(Router);
+
+  ngOnInit(): void {
+    this.createForm();
+  };
+
+  createForm():void{
+
+    this.registerForm = new FormGroup({
+      name: new FormControl('',[Validators.required]),
+      email: new FormControl('',[Validators.required, Validators.email]),
+      password: new FormControl('',[Validators.required, Validators.minLength(6)]),
+      confirmPassword: new FormControl('',[Validators.required]),
+      cefr: new FormControl('',[Validators.required]),
+    },
+    {
+      validators: [matchFieldsValidator('password', 'confirmPassword')]
+    });
+
+  };
+
+  onSubmit():void{
+
+    if(this.registerForm.invalid) return;
+
+    const payload = this.formatPayload();
+
+    this.authService.register(payload).subscribe({
+      next:() => {
+
+        this.router.navigateByUrl('/login');
+        this.toast.success("Cadastro realizado com sucesso!");
+
+      },
+      error:(error) => {
+        this.toast.error(error.error.message);
+      }
+    });
+
+  };
+
+  formatPayload(): UserRegisterPayload{
+
+    const formValue = this.registerForm.getRawValue();
+    const {confirmPassword, ...payload} = formValue;
+
+    // return payload as UserRegisterPayload;
+
+    //Tampao temporário
+    const privilege = 'student';
+    const objCompletoPorHora = {...payload, privilege};
+
+    return objCompletoPorHora;
+  };
+
+  changeVisibility(event: MouseEvent, whichOne:string): void {
+    whichOne === 'left' ? this.hideLeft.update(value => !value) : this.hideRight.update(value => !value);
+    event.preventDefault();
+    event.stopPropagation();
+  };
+
+};

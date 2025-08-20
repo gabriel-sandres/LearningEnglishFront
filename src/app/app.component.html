@@ -1,3 +1,9 @@
-<app-header/>
-<router-outlet/>
-<app-footer/>
+<div class="loading-overlay" *ngIf="isLoading$ | async">
+  <div class="spinner-wrap">
+    <div class="css-spinner"></div>
+  </div>
+</div>
+
+<app-header *ngIf="!hideHeader()" />
+<router-outlet />
+<app-footer *ngIf="!hideFooter()" />

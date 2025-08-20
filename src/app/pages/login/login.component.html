@@ -1,1 +1,116 @@
-<p>login works!</p>
+  <div class="container-fluid d-flex justify-content-center align-items-center vh-100 planoDeFundo">
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="d-flex d-inline-block">
+
+      <mat-card class="d-flex align-items-center m-auto h-auto p-5 shadow-lg gap-2">
+
+        <mat-card-header class="mb-4">
+            <div class="d-flex flex-column gap-2 text-center w-100">
+              <mat-card-title class="fw-bold fs-2">BEM VINDO!</mat-card-title>
+              <mat-card-subtitle class="fw-semibold fs-4">FAÇA SEU LOGIN</mat-card-subtitle>
+            </div>
+        </mat-card-header>
+
+          <mat-card-content class="d-flex flex-column gap-3" >
+
+          <div class="row">
+
+           <div class="col">
+
+                <mat-form-field appearance="fill" class="w-100 mb-2 mb-md-0 white-field">
+                  <mat-icon matPrefix fontSet="material-icons-outlined">email</mat-icon>
+                  <input
+                    type="text"
+                    id="field-email"
+                    formControlName="email"
+                    matInput
+                    placeholder="Insira seu E-mail"
+                  >
+                    <mat-label>E-mail</mat-label>
+                    <mat-hint>exemplo&#64;exemplo.com</mat-hint>
+
+                    <mat-error *ngIf="hasFormError(loginForm,'email','required')" class="fw-bold">
+                        E-mail é <strong>obrigatório!</strong>
+                    </mat-error>
+
+                    <mat-error *ngIf="hasFormError(loginForm,'email','email')">
+                        Insira um E-mail <strong>válido!</strong>
+                    </mat-error>
+
+                </mat-form-field>
+           </div>
+
+          </div>
+
+          <div class="row">
+
+            <div class="col">
+                <mat-form-field appearance="fill" class="w-100 white-field">
+
+                  <input
+                    [type]="hide() ? 'password' : 'text'"
+                    id="field-senha"
+                    formControlName="password"
+                    matInput
+                    placeholder="Insira sua Senha"
+                  >
+                    <button
+                      matSuffix
+                      type="button"
+                      (click)="changeVisibility($event)"
+                      [attr.aria-label]="'Hide password'"
+                      [attr.aria-pressed]="hide()"
+                      style="margin-right: 0.4em;"
+                      id="button-mostra-senha1"
+                      class="border-0 rounded-4 bg-transparent"
+                    >
+                      <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+                    </button>
+
+                    <mat-label>Senha</mat-label>
+
+                    <mat-error *ngIf="hasFormError(loginForm,'password','required')">
+                        Senha é <strong>obrigatório!</strong>
+                    </mat-error>
+
+                    <mat-error *ngIf="hasFormError(loginForm,'password','minlength')">
+                        O tamanho mínimo da senha é <strong>6</strong>
+                    </mat-error>
+
+                </mat-form-field>
+            </div>
+
+          </div>
+
+          </mat-card-content>
+
+          <mat-card-actions>
+              <button
+                  class="btn px-5 py-3"
+                  type="submit"
+                  id="button-login"
+                  [disabled]="loginForm.invalid"
+                  >
+                  <strong>CONECTAR</strong>
+              </button>
+          </mat-card-actions>
+
+          <mat-card-footer>
+
+            <div class="d-flex gap-5 mt-4">
+
+                <a routerLink="/password-reset" class="text-decoration-none text-reset fw-medium" style="cursor: pointer;"><strong>Esqueceu sua senha?</strong></a>
+
+                <a routerLink="/register" class="text-decoration-none text-reset fw-medium" style="cursor: pointer;"><strong>CADASTRE-SE</strong></a>
+
+            </div>
+
+          </mat-card-footer>
+
+      </mat-card>
+
+    </form>
+
+  </div>
+
+

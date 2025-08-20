@@ -8,15 +8,17 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
     --rob: "Roboto", sans-serif;
     --lat: "Lato", sans-serif;
 
-    --main-color: purple;
+    --main-color: rgba(45, 39, 137, 1);
     --black: rgba(20, 20, 20, 1);
     --white: #FFFFFF;
+    --red:rgba(236, 68, 67, 1)
 }
 
 html, body { height: 100%; }
 
 body {
   background-color: var(--main-color);
+  color: var(--white);
 }
 
 a {
@@ -27,3 +29,44 @@ a {
 .btn a{
   cursor: pointer;
 }
+
+mat-error {
+  color: #ff4d4d !important;
+  font-weight: 600 !important;
+}
+
+@keyframes spinner-rotate {
+  to { transform: rotate(360deg); }
+}
+
+.css-spinner {
+  width: 64px;
+  height: 64px;
+  border: 6px solid rgba(255,255,255,.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  display: block;
+  animation-name: spinner-rotate !important;
+  animation-duration: 0.8s !important;
+  animation-timing-function: linear !important;
+  animation-iteration-count: infinite !important;
+  will-change: transform;
+}
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,.35);
+}
+
+.spinner-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+
+

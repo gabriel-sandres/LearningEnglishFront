@@ -17,7 +17,8 @@
 git clone git@github.com:GuilhermeARCora/LearningEnglishFront.git
 cd LearningEnglishFront
 npm install
-ng serve -o
+npm install bootstrap @popperjs/core
+npx ng serve -o
 ```
 ### 🛠️ Tecnologias utilizadas
 
@@ -28,7 +29,7 @@ ng serve -o
 * [Bootstrap](https://getbootstrap.com/) – Estilização e posicionamento
 
 
-* [Angular Material]((https://v19.material.angular.dev/icons)) – Componentes e ícones
+* [Angular Material](https://v19.material.angular.dev/icons) – Componentes e ícones
 
 
 * [SweetAlert 2](https://sweetalert2.github.io/) – Modais e notificações

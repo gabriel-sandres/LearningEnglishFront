@@ -20,11 +20,13 @@
               <mat-form-field appearance="fill" class="w-100 mb-2 mb-md-0 white-field">
                 <mat-icon matPrefix fontSet="material-icons-outlined">person</mat-icon>
                 <input
+                  #nameInput
                   type="text"
                   matInput
                   formControlName="name"
                   placeholder="Insira seu nome"
                   id="field-name"
+                  cdkFocusInitial
                 >
                 <mat-label>Nome</mat-label>
 
@@ -105,7 +107,7 @@
                       [attr.aria-pressed]="hideLeft()"
                       style="margin-right: 0.4em;"
                       id="button-mostra-senha1"
-                      class="border-0 rounded-4 bg-transparent"
+                      class="border-0 rounded-4 bg-transparent pe-2"
                     >
                       <mat-icon>{{hideLeft() ? 'visibility_off' : 'visibility'}}</mat-icon>
                     </button>
@@ -142,7 +144,7 @@
                       [attr.aria-pressed]="hideRight()"
                       style="margin-right: 0.4em;"
                       id="button-mostra-senha2"
-                      class="border-0 rounded-4 bg-transparent"
+                      class="border-0 rounded-4 bg-transparent pe-2"
                     >
                       <mat-icon>{{hideRight() ? 'visibility_off' : 'visibility'}}</mat-icon>
                     </button>

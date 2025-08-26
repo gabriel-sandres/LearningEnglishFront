@@ -4,7 +4,6 @@ WORKDIR /usr/src/frontend
 
 COPY package*.json ./
 RUN npm install
-RUN npm install bootstrap @popperjs/core
 RUN npx ng serve
 
 COPY . .

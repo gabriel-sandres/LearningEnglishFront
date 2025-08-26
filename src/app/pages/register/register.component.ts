@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UserRegisterPayload } from '../../shared/types/User';
 import { Router, RouterLink } from '@angular/router';
@@ -26,7 +26,9 @@ import { matchFieldsValidator } from '../../shared/validators/matchFields.valida
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss'
 })
-export class RegisterComponent implements OnInit{
+export class RegisterComponent implements OnInit, AfterViewInit{
+
+  @ViewChild('nameInput') nameInput!: ElementRef<HTMLInputElement>;
 
   hideLeft = signal(true);
   hideRight = signal(true);
@@ -38,6 +40,10 @@ export class RegisterComponent implements OnInit{
 
   ngOnInit(): void {
     this.createForm();
+  };
+
+  ngAfterViewInit(): void {
+    this.nameInput.nativeElement.focus();
   };
 
   createForm():void{

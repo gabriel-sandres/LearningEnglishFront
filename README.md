@@ -4,10 +4,6 @@
 ## 🎨 1. Front-End
 
 
-### 📂 Repositório Github
-**LearningEnglishFront**: https://github.com/GuilhermeARCora/LearningEnglishFront
-
-
 ### 🎨 Design de telas
 [Figma](https://www.figma.com/design/kwpLMbbn2CbUajLx8dch8B/AnaliseProjeto?node-id=1-3&t=pXUYwdCG9hNpjDzL-1)
 
@@ -17,7 +13,6 @@
 git clone git@github.com:GuilhermeARCora/LearningEnglishFront.git
 cd LearningEnglishFront
 npm install
-npm install bootstrap @popperjs/core
 npx ng serve -o
 ```
 ### 🛠️ Tecnologias utilizadas

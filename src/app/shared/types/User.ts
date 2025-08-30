@@ -24,7 +24,7 @@ export interface UserLoginResponse{
       name: string,
       privilege: string,
       cefr: string,
-      timeSpentSeconds: number,
+      studyTimeSeconds: number,
       token: string
   }
 };
@@ -33,7 +33,16 @@ export interface User{
   id: string,
   name: string,
   privilege: string,
-  cefr: string,
-  timeSpentSeconds: number,
+  cefr?: string,
   token: string
+};
+
+export interface LoggedUserResponse{
+  user: {
+      id: string,
+      name: string,
+      privilege: string,
+      cefr?: string,
+      token: string
+  }
 };

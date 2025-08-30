@@ -1,9 +1,5 @@
 # 📚 Guia de Configuração e Execução do Projeto Learning English
 
-
-## 🎨 1. Front-End
-
-
 ### 🎨 Design de telas
 [Figma](https://www.figma.com/design/kwpLMbbn2CbUajLx8dch8B/AnaliseProjeto?node-id=1-3&t=pXUYwdCG9hNpjDzL-1)
 
@@ -30,7 +26,7 @@ npx ng serve -o
 * [SweetAlert 2](https://sweetalert2.github.io/) – Modais e notificações
 
 
-## ⚙️ 2. Back-End e Banco de Dados
+## ⚙️ Back-End e Banco de Dados
 
 
 ### 📂 Repositório Github

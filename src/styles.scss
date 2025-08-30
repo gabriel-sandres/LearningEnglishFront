@@ -9,6 +9,7 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
     --lat: "Lato", sans-serif;
 
     --main-color: rgba(45, 39, 137, 1);
+    --secondary-color: #474295;
     --black: rgba(20, 20, 20, 1);
     --white: #FFFFFF;
     --red:rgba(236, 68, 67, 1)
@@ -33,6 +34,13 @@ a {
 mat-error {
   color: #ff4d4d !important;
   font-weight: 600 !important;
+}
+
+.mat-mdc-select .mat-mdc-select-arrow svg {
+
+  min-width: 24px !important;
+  min-height: 24px !important;
+
 }
 
 @keyframes spinner-rotate {

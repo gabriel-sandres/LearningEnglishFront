@@ -1,1 +1,83 @@
-<p>header works!</p>
+<header style="background: var(--secondary-color);" class="container-fluid rounded-4 py-3 my-3 d-flex align-items-center justify-content-between">
+
+      <div class="mx-4">
+
+        <a
+          [routerLink]="privilege === 'admin' ? '/admin' : '/student'"
+          class="d-flex align-items-center text-decoration-none"
+          matTooltip="Página Inicial"
+          matTooltipPosition="below"
+          matTooltipHideDelay="500"
+          id="link-voltar-inicio"
+          style="cursor: pointer;"
+        >
+          <img src="assets/img/LogoReduzida.png" alt="Logo" width="70px" height="auto">
+        </a>
+
+      </div>
+
+      <div class="d-flex align-items-center mx-4 gap-2">
+
+          <div *ngIf="!(isSmall$ | async)" class="d-flex" style="padding-top: 0.12rem;">
+            <p>{{userName}}</p>
+          </div>
+
+        <div class="d-flex gap-2">
+
+          <div class="dropdown">
+              <button
+                class="rounded-circle d-flex align-items-center justify-content-center bg-transparent border-0"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                id="botao-usuario"
+              >
+                <mat-icon class="fs-2" class="user-icon">account_circle</mat-icon>
+              </button>
+                <ul class="dropdown-menu">
+
+                  <li>
+                    <a
+                      class="dropdown-item d-flex align-items-center gap-1"
+                      (click)="redirectToPasswordReset()"
+                      style="cursor: pointer;"
+                      id="link-reset-password"
+                    >
+                      <mat-icon fontSet="material-icons-outlined">key</mat-icon>
+                      Resetar senha
+                    </a>
+                  </li>
+
+                  <li>
+                    <a
+                      class="dropdown-item d-flex align-items-center gap-1"
+                      (click)="logOff()"
+                      style="cursor: pointer;"
+                      id="link-logout"
+                    >
+                        <mat-icon>logout</mat-icon>
+                        Logout
+                    </a>
+                  </li>
+
+                  <li *ngIf="privilege === 'student'">
+                    <a
+                      class="dropdown-item d-flex align-items-center gap-1"
+                      (click)="redirectToCronograma()"
+                      style="cursor: pointer;"
+                      id="link-logout"
+                    >
+                        <mat-icon>calendar_month</mat-icon>
+                        Alterar Cronograma
+                    </a>
+                  </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+      </div>
+
+</header>

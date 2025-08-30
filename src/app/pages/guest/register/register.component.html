@@ -1,0 +1,197 @@
+  <div class="container-fluid d-flex justify-content-center align-items-center vh-100 planoDeFundo">
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="d-flex d-inline-block">
+
+      <mat-card class="d-flex align-items-center m-auto h-auto p-5 shadow-lg gap-2">
+
+        <mat-card-header class="mb-4">
+            <div class="d-flex flex-column gap-2 text-center w-100">
+              <mat-card-title class="fw-bold fs-2">BEM VINDO!</mat-card-title>
+              <mat-card-subtitle class="fw-semibold fs-4">FAÇA SEU CADASTRO</mat-card-subtitle>
+            </div>
+        </mat-card-header>
+
+          <mat-card-content class="d-flex flex-column gap-3" >
+
+          <div class="row">
+
+            <div class="col">
+
+              <mat-form-field appearance="fill" class="w-100 mb-md-0 white-field">
+                <mat-icon matPrefix fontSet="material-icons-outlined">person</mat-icon>
+                <input
+                  #nameInput
+                  type="text"
+                  matInput
+                  formControlName="name"
+                  placeholder="Insira seu nome"
+                  id="field-name"
+                  cdkFocusInitial
+                >
+                <mat-label>Nome</mat-label>
+
+                <mat-error *ngIf="hasFormError(registerForm, 'name', 'required')">
+                  Nome é <strong>obrigatório!</strong>
+                </mat-error>
+
+              </mat-form-field>
+
+            </div>
+
+          </div>
+
+          <div class ="row">
+
+            <div class="col">
+                <mat-form-field appearance="fill" class="w-100 mb-2 mb-md-0 white-field">
+                  <mat-icon matPrefix fontSet="material-icons-outlined">email</mat-icon>
+                  <input
+                    type="text"
+                    id="field-email"
+                    formControlName="email"
+                    matInput
+                    placeholder="Insira seu E-mail"
+                  >
+                    <mat-label>E-mail</mat-label>
+                    <mat-hint>exemplo&#64;exemplo.com</mat-hint>
+
+                    <mat-error *ngIf="hasFormError(registerForm,'email','required')">
+                        E-mail é <strong>obrigatório!</strong>
+                    </mat-error>
+
+                    <mat-error *ngIf="hasFormError(registerForm,'email','email')">
+                        Insira um E-mail <strong>válido!</strong>
+                    </mat-error>
+
+                </mat-form-field>
+              </div>
+
+              <div class="col">
+                <mat-form-field appearance="fill" class="w-100 white-field" >
+                  <mat-icon matPrefix fontSet="material-icons-outlined">signal_cellular_alt</mat-icon>
+                  <mat-select
+                    id="field-cefr"
+                    formControlName="cefr"
+                    placeholder="Escolha seu CEFR"
+                  >
+                  <mat-option value="C1">C1</mat-option>
+                  <mat-option value="C2">C2</mat-option>
+                  <mat-option value="B1">B1</mat-option>
+                  <mat-option value="B2">B2</mat-option>
+                  <mat-option value="A1">A1</mat-option>
+                  <mat-option value="A2">A2</mat-option>
+                  </mat-select>
+                    <mat-label>CEFR</mat-label>
+
+                    <mat-error *ngIf="hasFormError(registerForm,'cefr','required')">
+                        CEFR é <strong>obrigatório!</strong>
+                    </mat-error>
+
+                </mat-form-field>
+              </div>
+
+          </div>
+
+          <div class="row gap-2 gap-md-0">
+
+            <div class="col">
+                <mat-form-field appearance="fill" class="w-100 white-field">
+
+                  <input
+                    [type]="hideLeft() ? 'password' : 'text'"
+                    id="field-senha"
+                    formControlName="password"
+                    matInput
+                    placeholder="Insira sua Senha"
+                  >
+                    <button
+                      matSuffix
+                      type="button"
+                      (click)="changeVisibility($event, 'left')"
+                      [attr.aria-label]="'Hide password'"
+                      [attr.aria-pressed]="hideLeft()"
+                      style="margin-right: 0.4em;"
+                      id="button-mostra-senha1"
+                      class="border-0 rounded-4 bg-transparent pe-2"
+                    >
+                      <mat-icon>{{hideLeft() ? 'visibility_off' : 'visibility'}}</mat-icon>
+                    </button>
+
+                    <mat-label>Senha</mat-label>
+
+                    <mat-error *ngIf="hasFormError(registerForm,'password','required')">
+                        Senha é <strong>obrigatório!</strong>
+                    </mat-error>
+
+                    <mat-error *ngIf="!hasFormError(registerForm,'password','required') && hasFormError(registerForm,'password','passwordRulesValidator')" id="matErrorLargo">
+                        Senha precisa ter 8 caracteres, pelo menos 1 letra maiúscula e 1 minúscula, 1 caractere especial e 1 número.
+                    </mat-error>
+
+                </mat-form-field>
+            </div>
+
+            <div class="col">
+                <mat-form-field appearance="fill" class="w-100 white-field" >
+
+                  <input
+                    [type]="hideRight() ? 'password' : 'text'"
+                    id="field-confirmPassword"
+                    formControlName="confirmPassword"
+                    matInput
+                    placeholder="Confirme sua Senha"
+                  >
+                    <button
+                      mat-icon-button
+                      matSuffix
+                      type="button"
+                      (click)="changeVisibility($event, 'right')"
+                      [attr.aria-label]="'Hide confirmaPassword'"
+                      [attr.aria-pressed]="hideRight()"
+                      style="margin-right: 0.4em;"
+                      id="button-mostra-senha2"
+                      class="border-0 rounded-4 bg-transparent pe-2"
+                    >
+                      <mat-icon>{{hideRight() ? 'visibility_off' : 'visibility'}}</mat-icon>
+                    </button>
+
+                    <mat-label>Confirmação - Senha</mat-label>
+
+                    <mat-error *ngIf="hasFormError(registerForm,'confirmPassword','required')">
+                        Confirmação é <strong>obrigatório!</strong>
+                    </mat-error>
+
+                    <mat-error *ngIf="!hasFormError(registerForm,'confirmPassword','required') && hasFormError(registerForm,'confirmPassword','matchFieldsValidator')">
+                        As Senhas não são <strong>iguais!</strong>
+                    </mat-error>
+
+                </mat-form-field>
+            </div>
+
+          </div>
+
+          </mat-card-content>
+
+          <mat-card-actions>
+              <button
+                  class="btn px-5 py-3"
+                  type="submit"
+                  id="button-cadastro"
+                  [disabled]="registerForm.invalid"
+                  >
+                  <strong>REGISTRAR</strong>
+              </button>
+          </mat-card-actions>
+
+          <mat-card-footer>
+              <p>
+                Ja possui uma Conta? Faça <a routerLink="/login" class="text-decoration-none text-reset fw-medium" style="cursor: pointer;"><strong>LOGIN</strong></a>
+              </p>
+          </mat-card-footer>
+
+      </mat-card>
+
+    </form>
+
+  </div>
+
+

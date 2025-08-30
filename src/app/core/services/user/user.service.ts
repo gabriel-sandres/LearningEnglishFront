@@ -4,5 +4,6 @@ import { Injectable } from "@angular/core";
 })
 export class UserService {
 
+  //aqui vao os endpoints que o admin utiliza para visualizar e editar usuarios
 
 };

@@ -6,7 +6,6 @@ import { FooterComponent } from "./shared/components/footer/footer.component";
 import { filter } from 'rxjs';
 import { LoadingService } from './core/services/loading/loading.service';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
-
 @Component({
   selector: 'app-root',
   imports: [
@@ -28,8 +27,12 @@ export class AppComponent implements OnInit{
  hideHeader = signal<boolean>(false);
  hideFooter = signal<boolean>(false);
 
- routesWithNoHeader:string[] = ["/login","/register","/not-found"];
- routesWithNoFooter:string[] = ["/login","/register","/not-found"];
+ routesWithNoHeader:string[] = ["/login","/register","/not-found", "/password-reset", "/student/cronograma"];
+ routesWithNoFooter:string[] = ["/login","/register","/not-found", "/password-reset", "/student/cronograma"];
+
+ //Casos especiais onde a rota recebe atributos dinamicos
+ hideHeaderSpecial = signal<boolean>(false);
+ hideFooterSpecial = signal<boolean>(false);
 
  ngOnInit(): void {
    this.checkCurrentRoute();
@@ -44,6 +47,9 @@ export class AppComponent implements OnInit{
 
     this.hideHeader.set(this.routesWithNoHeader.some((route) => route === url));
     this.hideFooter.set(this.routesWithNoFooter.some((route) => route === url));
+
+    this.hideHeaderSpecial.set(url.includes("/password-reset-final"))
+    this.hideFooterSpecial.set(url.includes("/password-reset-final"))
 
   });
 

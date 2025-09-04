@@ -1,0 +1,143 @@
+section {
+  display: flex;
+  align-items: center;
+  background: white;
+  height: 100vh;
+}
+
+h1, p {
+  font-family: var(--pop);
+}
+
+.container {
+  background-color: var(--main-color);
+  width: 75vw;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 3rem;
+  border-radius: 16px;
+}
+
+.cronograma-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+.cronograma-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.cronograma-card {
+  width: 100%;
+  padding: 1.8rem 2rem;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  opacity: 0.7;
+
+  .check-icon {
+    color: #f5c518;
+    font-size: 42px;
+    width: 42px;
+    height: 42px;
+    line-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cronograma-label {
+    font-size: 1.1rem;
+    color: #222;
+  }
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &.selected {
+    opacity: 1;
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(245, 197, 24, 0.4);
+
+    .cronograma-label {
+      font-weight: 700;
+      color: #111;
+    }
+  }
+}
+
+@media (max-width: 992px) {
+  .container {
+    width: 90vw;
+    height: 70vh;
+    padding: 1.5rem;
+  }
+
+  form.w-50 {
+    width: 75% !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 95vw;
+    height: 70vh;
+    gap: 2rem;
+  }
+
+  form.w-50 {
+    width: 100% !important;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .cronograma-card {
+    font-size: 0.9rem;
+    padding: 12px 16px;
+  }
+
+  .btnPadrao {
+    font-size: 0.85rem;
+    padding: 0.5rem 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.2rem;
+  }
+
+  .cronograma-card {
+    font-size: 0.8rem;
+    padding: 10px 14px;
+  }
+
+  .check-icon {
+    font-size: 20px;
+  }
+
+  .btnPadrao {
+    font-size: 0.75rem;
+    padding: 0.4rem 1rem;
+  }
+}
+
+
+

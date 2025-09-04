@@ -1,1 +1,40 @@
+<section>
 
+  <div class="container">
+
+    <div>
+      <h1>Escolha seu cronograma</h1>
+    </div>
+
+    <div class="d-flex flex-column align-items-center" >
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="w-50">
+        <div class="cronograma-group">
+          <div
+            *ngFor="let duracao of duracoes;index as i"
+            [id]="'opcao - '+i"
+            class="cronograma-card"
+            [class.selected]="form.get('duracao')?.value === duracao.valor"
+            (click)="form.get('duracao')?.setValue(duracao.valor)"
+          >
+          <mat-icon
+            [fontSet]="!(form.get('duracao')?.value === duracao.valor) ? 'material-icons-outlined' : '' "
+            class="check-icon"
+          >
+            check_circle
+          </mat-icon>
+            <span class="cronograma-label">{{ duracao.label }}</span>
+          </div>
+        </div>
+
+        <button class="btn px-5 py-3 mt-4 btnPadrao" type="submit">
+          Confirmar
+        </button>
+      </form>
+
+
+    </div>
+
+  </div>
+
+</section>

@@ -20,7 +20,10 @@ npx ng serve -o
 * [Bootstrap](https://getbootstrap.com/) – Estilização e posicionamento
 
 
-* [Angular Material](https://v19.material.angular.dev/icons) – Componentes e ícones
+* [Angular Material](https://v19.material.angular.dev/components/categories) – Componentes 
+
+
+* [Material Symbols & Icons](https://fonts.google.com/icons?icon.size=24&icon.color=%23e3e3e3) – Ícones
 
 
 * [SweetAlert 2](https://sweetalert2.github.io/) – Modais e notificações

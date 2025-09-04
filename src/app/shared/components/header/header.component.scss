@@ -8,3 +8,23 @@ header{
   height: 42px;
   line-height: 42px;
 }
+
+li {
+  font-family: var(--lat);
+}
+
+.dropdown-menu {
+  opacity: 0;
+  transform: translateY(-10px);
+  visibility: hidden;
+  transition: opacity 0.8s ease, transform 0.5s ease;
+  position: absolute;
+}
+
+.dropdown-menu.show {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+

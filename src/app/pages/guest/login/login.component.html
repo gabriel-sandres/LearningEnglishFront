@@ -2,7 +2,7 @@
 
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="d-flex d-inline-block">
 
-      <mat-card class="d-flex align-items-center m-auto h-auto p-5 shadow-lg gap-2">
+      <mat-card class="d-flex align-items-center m-auto h-auto p-5 shadow-lg gap-2 ">
 
         <mat-card-header class="mb-4">
             <div class="d-flex flex-column gap-2 text-center w-100">
@@ -67,6 +67,9 @@
                     >
                       <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
                     </button>
+                    <mat-hint *ngIf="capsLockOn()">
+                      ⚠️ Caps Lock ativado
+                    </mat-hint>
 
                     <mat-label>Senha</mat-label>
 
@@ -83,7 +86,7 @@
 
           <mat-card-actions>
               <button
-                  class="btn px-5 py-3"
+                  class="btn px-5 py-3 btnPadrao"
                   type="submit"
                   id="button-login"
                   [disabled]="loginForm.invalid"

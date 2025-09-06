@@ -18,9 +18,8 @@
   --mdc-filled-text-field-active-indicator-color: #000;
 }
 
-#button-login{
-  background-color: var(--red);
-  color: white;
-  border-radius: 20px;
-  border: none;
+@media(max-width:768px){
+  a{
+    font-size: 0.8rem;
+  }
 }

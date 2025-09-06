@@ -3,7 +3,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { HeaderComponent } from "./shared/components/header/header.component";
 import { FooterComponent } from "./shared/components/footer/footer.component";
-import { filter } from 'rxjs';
+import { distinctUntilChanged, filter, map, shareReplay, startWith } from 'rxjs';
 import { LoadingService } from './core/services/loading/loading.service';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 @Component({
@@ -18,41 +18,40 @@ import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
-export class AppComponent implements OnInit{
+export class AppComponent{
 
  loadingService = inject(LoadingService);
  isLoading$ = this.loadingService.isLoading$;
 
  router = inject(Router);
- hideHeader = signal<boolean>(false);
- hideFooter = signal<boolean>(false);
 
- routesWithNoHeader:string[] = ["/login","/register","/not-found", "/password-reset", "/student/cronograma"];
- routesWithNoFooter:string[] = ["/login","/register","/not-found", "/password-reset", "/student/cronograma"];
+ headerExcludedRoutes:string[] = ["/login","/register","/not-found", "/password-reset", "/student/cronograma", "/password-reset-final"];
+ footerExcludedRoutes:string[] = ["/login","/register","/not-found", "/password-reset", "/student/cronograma", "/password-reset-final"];
 
- //Casos especiais onde a rota recebe atributos dinamicos
- hideHeaderSpecial = signal<boolean>(false);
- hideFooterSpecial = signal<boolean>(false);
+ readonly url$ = this.router.events.pipe(
+    filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+    map(e => e.urlAfterRedirects),
+    startWith(this.router.url),
+    distinctUntilChanged(),
+    shareReplay({ bufferSize: 1, refCount: true })
+  );
 
- ngOnInit(): void {
-   this.checkCurrentRoute();
- };
+  private matches(url: string, route: string) {
+    return url === route || url.startsWith(route + '/');
+  }
 
- checkCurrentRoute(): void{
+  readonly isAdmin$ = this.url$.pipe(
+    map(url => url === '/admin' || url.startsWith('/admin/'))
+  );
 
-  this.router.events.pipe(
-    filter(event => event instanceof NavigationEnd)
-  ).subscribe((event: NavigationEnd) => {
-    const url = event.urlAfterRedirects;
+  readonly hideHeader$ = this.url$.pipe(
+    map(url => this.headerExcludedRoutes.some(r => this.matches(url, r)))
+  );
 
-    this.hideHeader.set(this.routesWithNoHeader.some((route) => route === url));
-    this.hideFooter.set(this.routesWithNoFooter.some((route) => route === url));
-
-    this.hideHeaderSpecial.set(url.includes("/password-reset-final"))
-    this.hideFooterSpecial.set(url.includes("/password-reset-final"))
-
-  });
-
- };
+  readonly hideFooter$ = this.url$.pipe(
+    map(url => this.footerExcludedRoutes.some(r => this.matches(url, r)))
+  );
 
 };
+
+

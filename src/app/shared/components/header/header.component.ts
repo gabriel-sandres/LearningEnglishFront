@@ -26,10 +26,10 @@ export class HeaderComponent implements OnInit {
   toaster = inject(ToasterService);
   router = inject(Router);
   breakpoint = inject(BreakpointObserver);
-  userName!:string;
+  greetingMessage!:string;
   privilege = this.authService.currentUser?.privilege;
 
-  isSmall$ = this.breakpoint.observe([Breakpoints.Handset, Breakpoints.Tablet]).pipe(
+  isSmall$ = this.breakpoint.observe([Breakpoints.Handset]).pipe(
     map(r => r.matches)
   );
 
@@ -40,9 +40,9 @@ export class HeaderComponent implements OnInit {
   defineGreetingMessage():void{
 
     if(this.privilege === 'student'){
-      this.userName = `Seja bem vindo, estudante ${this.authService.userName}!`
+      this.greetingMessage = `Seja bem vindo, student ${this.authService.userName}!`
     }else if(this.privilege === 'admin'){
-      this.userName = `Seja bem vindo, admin ${this.authService.userName}!`
+      this.greetingMessage = `Seja bem vindo, admin ${this.authService.userName}!`
     };
 
   };

@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { LayoutComponent } from "../../../shared/components/layout/layout.component";
 
 @Component({
   selector: 'app-videos',
-  imports: [],
+  imports: [LayoutComponent],
   templateUrl: './videos.component.html',
   styleUrl: './videos.component.scss'
 })

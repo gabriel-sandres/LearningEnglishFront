@@ -5,11 +5,10 @@
         <a
           [routerLink]="privilege === 'admin' ? '/admin' : '/student'"
           class="d-flex align-items-center text-decoration-none"
-          matTooltip="Página Inicial"
+          [matTooltip]="privilege === 'admin' ? 'Página Inicial admin' : 'Página Inicial student' "
           matTooltipPosition="below"
           matTooltipHideDelay="500"
-          id="link-voltar-inicio"
-          style="cursor: pointer;"
+          id="link-voltar-home"
         >
           <img src="assets/img/LogoReduzida.png" alt="Logo" width="70px" height="auto">
         </a>
@@ -19,7 +18,7 @@
       <div class="d-flex align-items-center mx-4 gap-2">
 
           <div *ngIf="!(isSmall$ | async)" class="d-flex" style="padding-top: 0.12rem;">
-            <p>{{userName}}</p>
+            <p>{{greetingMessage}}</p>
           </div>
 
         <div class="d-flex gap-2">
@@ -65,10 +64,22 @@
                       class="dropdown-item d-flex align-items-center gap-1"
                       (click)="redirectToCronograma()"
                       style="cursor: pointer;"
-                      id="link-logout"
+                      id="link-alterar-cronograma"
                     >
                         <mat-icon>calendar_month</mat-icon>
                         Alterar Cronograma
+                    </a>
+                  </li>
+
+                  <li *ngIf="privilege === 'admin'">
+                    <a
+                      class="dropdown-item d-flex align-items-center gap-1"
+                      routerLink="/student"
+                      style="cursor: pointer;"
+                      id="link-visao-estudante"
+                    >
+                        <mat-icon>school</mat-icon>
+                        Home estudante
                     </a>
                   </li>
 

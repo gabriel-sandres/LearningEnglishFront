@@ -116,6 +116,9 @@
                     >
                       <mat-icon>{{hideLeft() ? 'visibility_off' : 'visibility'}}</mat-icon>
                     </button>
+                    <mat-hint *ngIf="capsLockOn()" class="fw-bold text-uppercase">
+                      ⚠️ Caps Lock ativado
+                    </mat-hint>
 
                     <mat-label>Senha</mat-label>
 
@@ -153,6 +156,9 @@
                     >
                       <mat-icon>{{hideRight() ? 'visibility_off' : 'visibility'}}</mat-icon>
                     </button>
+                    <mat-hint *ngIf="capsLockOn()" class="fw-bold text-uppercase">
+                      ⚠️ Caps Lock ativado
+                    </mat-hint>
 
                     <mat-label>Confirmação - Senha</mat-label>
 
@@ -173,7 +179,7 @@
 
           <mat-card-actions>
               <button
-                  class="btn px-5 py-3"
+                  class="btn px-5 py-3 btnPadrao"
                   type="submit"
                   id="button-cadastro"
                   [disabled]="registerForm.invalid"
@@ -184,7 +190,15 @@
 
           <mat-card-footer>
               <p>
-                Ja possui uma Conta? Faça <a routerLink="/login" class="text-decoration-none text-reset fw-medium" style="cursor: pointer;"><strong>LOGIN</strong></a>
+                Ja possui uma Conta? Faça
+                <a
+                  routerLink="/login"
+                  class="text-decoration-none text-reset fw-medium"
+                  style="cursor: pointer;"
+                  id="link-login"
+                >
+                  <strong>LOGIN</strong>
+                </a>
               </p>
           </mat-card-footer>
 

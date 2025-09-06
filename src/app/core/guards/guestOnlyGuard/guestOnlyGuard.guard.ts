@@ -10,6 +10,7 @@ export function guestOnlyGuard(): boolean | UrlTree{
   const router = inject(Router);
 
   if(auth.token){
+    toaster.setTimerEnabled(false);
     toaster.error("Você já está logado!")
 
     if(auth.currentUser?.privilege === 'student') return router.createUrlTree(['/student'])

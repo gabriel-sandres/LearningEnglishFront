@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, inject, OnInit, signal, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { Router, RouterLink } from '@angular/router';
@@ -33,6 +33,7 @@ export class LoginComponent implements OnInit, AfterViewInit{
   @ViewChild('emailInput') emailInput!: ElementRef<HTMLInputElement>;
 
   hide = signal(true);
+  capsLockOn = signal<boolean>(false);
   loginForm!: FormGroup;
   hasFormError = hasFormError;
   toast = inject(ToasterService);
@@ -65,24 +66,15 @@ export class LoginComponent implements OnInit, AfterViewInit{
     this.authService.login(payload).subscribe({
       next:() => {
 
-        this.defineUserDestination();
+        this.authService.defineUserDestination();
         this.toast.success("Login realizado com sucesso!");
 
       },
       error:(error) => {
+        this.toast.setTimerEnabled(false);
         this.toast.error(error.error.message);
       }
     })
-
-  };
-
-  defineUserDestination():void{
-    const user = this.authService.currentUser;
-
-      if (user) {
-        if (user.privilege === 'student') this.router.navigateByUrl('/student');
-        if (user.privilege === 'admin') this.router.navigateByUrl('/admin');
-      };
 
   };
 
@@ -90,6 +82,12 @@ export class LoginComponent implements OnInit, AfterViewInit{
     this.hide.update(value => !value);
     event.preventDefault();
     event.stopPropagation();
+  };
+
+  @HostListener('document:keydown', ['$event'])
+  @HostListener('document:keyup', ['$event'])
+  detectCaps(event: KeyboardEvent) {
+    this.capsLockOn.set(event.getModifierState && event.getModifierState('CapsLock'));
   };
 
 };

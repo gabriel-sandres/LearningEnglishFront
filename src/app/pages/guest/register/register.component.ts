@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, inject, OnInit, signal, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
@@ -36,6 +36,7 @@ export class RegisterComponent implements OnInit, AfterViewInit{
 
   hideLeft = signal(true);
   hideRight = signal(true);
+  capsLockOn = signal<boolean>(false);
   registerForm!: FormGroup;
   hasFormError = hasFormError;
   toast = inject(ToasterService);
@@ -76,12 +77,11 @@ export class RegisterComponent implements OnInit, AfterViewInit{
 
     this.authService.register(payload).subscribe({
       next:() => {
-
         this.router.navigateByUrl('/login');
         this.toast.success("Cadastro realizado com sucesso!");
-
       },
       error:(error) => {
+        this.toast.setTimerEnabled(false);
         this.toast.error(error.error.message);
       }
     });
@@ -100,6 +100,12 @@ export class RegisterComponent implements OnInit, AfterViewInit{
     whichOne === 'left' ? this.hideLeft.update(value => !value) : this.hideRight.update(value => !value);
     event.preventDefault();
     event.stopPropagation();
+  };
+
+  @HostListener('document:keydown', ['$event'])
+  @HostListener('document:keyup', ['$event'])
+  detectCaps(event: KeyboardEvent) {
+    this.capsLockOn.set(event.getModifierState && event.getModifierState('CapsLock'));
   };
 
 };

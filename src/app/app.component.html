@@ -4,6 +4,6 @@
   </div>
 </div>
 
-<app-header *ngIf="!(hideHeader() || hideHeaderSpecial())" />
+<app-header *ngIf="!(hideHeader$ | async)" />
 <router-outlet />
-<app-footer *ngIf="!(hideFooter() || hideFooterSpecial())" />
+<app-footer *ngIf="!(hideFooter$ | async)" />

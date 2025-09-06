@@ -52,7 +52,7 @@ export class PasswordResetComponent implements OnInit{
 
     if(this.resetForm.invalid) return;
 
-    const payload = this.resetForm.value;
+    const payload = this.resetForm.value as string;
 
     this.authService.resetPassword(payload).subscribe({
       next:() => {

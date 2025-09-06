@@ -1,8 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../../environments/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { BehaviorSubject, catchError, distinctUntilChanged, map, Observable, tap, throwError } from 'rxjs';
-import { LoggedUserResponse, User, UserLoginPayload, UserLoginResponse, UserRegisterPayload, UserRegisterResponse } from '../../../shared/types/User';
+import { BehaviorSubject, catchError, map, Observable, tap, throwError } from 'rxjs';
+import { RedefinePasswordResponse, User, UserLoginPayload, UserLoginResponse, UserRegisterPayload, UserRegisterResponse } from '../../../shared/types/User';
 import { Router } from '@angular/router';
 import { ToasterService } from '../swal/toaster.service';
 
@@ -56,11 +56,9 @@ export class AuthService {
   };
 
   loggedUser(): Observable<User> {
-    return this.http.get<LoggedUserResponse>(`${this.url}${this.route}/me`).pipe(
-      map(res => res.user),
+    return this.http.get<User>(`${this.url}${this.route}/me`).pipe(
       tap(user => {
-        const currentToken = localStorage.getItem('jwt');
-        this.userSubject.next({ ...user, token: currentToken! });
+        this.userSubject.next(user);
       }),
       catchError(err => {
         if (err.status === 401) {
@@ -78,20 +76,20 @@ export class AuthService {
     return this.http.post<{message:string}>(`${this.url}${this.route}/recuperarSenha`, email);
   };
 
-  redefinePassword(obj:{id:string | null,password:string}, token:string | null): Observable<any>{
+  redefinePassword(obj:{id:string | null, password:string}, token:string | null): Observable<RedefinePasswordResponse>{
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
-    return this.http.post<any>(`${this.url}${this.route}/redefinirSenha`, obj, { headers });
+    return this.http.post<RedefinePasswordResponse>(`${this.url}${this.route}/redefinirSenha`, obj, { headers });
   };
 
   defineUserDestination():void{
-    const firstAccess = true;
+    const firstAccess = this.currentUser?.firstAccess
 
       if (this.currentUser) {
 
         if (this.currentUser.privilege === 'student') {
-          firstAccess ? this.router.navigateByUrl('/student/cronograma') : this.router.navigateByUrl('/student')
+          firstAccess ? this.router.navigateByUrl('/student/cronograma') : this.router.navigateByUrl('/student');
         };
 
         if (this.currentUser.privilege === 'admin') this.router.navigateByUrl('/admin');

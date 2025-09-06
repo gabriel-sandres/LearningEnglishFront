@@ -29,7 +29,7 @@ export class HeaderComponent implements OnInit {
   greetingMessage!:string;
   privilege = this.authService.currentUser?.privilege;
 
-  isSmall$ = this.breakpoint.observe([Breakpoints.Handset, Breakpoints.Tablet]).pipe(
+  isSmall$ = this.breakpoint.observe([Breakpoints.Handset]).pipe(
     map(r => r.matches)
   );
 

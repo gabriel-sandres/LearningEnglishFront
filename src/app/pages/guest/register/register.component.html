@@ -116,7 +116,7 @@
                     >
                       <mat-icon>{{hideLeft() ? 'visibility_off' : 'visibility'}}</mat-icon>
                     </button>
-                    <mat-hint *ngIf="capsLockOn()">
+                    <mat-hint *ngIf="capsLockOn()" class="fw-bold text-uppercase">
                       ⚠️ Caps Lock ativado
                     </mat-hint>
 
@@ -156,7 +156,7 @@
                     >
                       <mat-icon>{{hideRight() ? 'visibility_off' : 'visibility'}}</mat-icon>
                     </button>
-                    <mat-hint *ngIf="capsLockOn()">
+                    <mat-hint *ngIf="capsLockOn()" class="fw-bold text-uppercase">
                       ⚠️ Caps Lock ativado
                     </mat-hint>
 
@@ -190,7 +190,15 @@
 
           <mat-card-footer>
               <p>
-                Ja possui uma Conta? Faça <a routerLink="/login" class="text-decoration-none text-reset fw-medium" style="cursor: pointer;"><strong>LOGIN</strong></a>
+                Ja possui uma Conta? Faça
+                <a
+                  routerLink="/login"
+                  class="text-decoration-none text-reset fw-medium"
+                  style="cursor: pointer;"
+                  id="link-login"
+                >
+                  <strong>LOGIN</strong>
+                </a>
               </p>
           </mat-card-footer>
 

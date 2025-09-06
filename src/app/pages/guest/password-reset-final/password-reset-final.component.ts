@@ -55,9 +55,6 @@ export class PasswordResetFinalComponent implements OnInit, AfterViewInit{
 
   ngAfterViewInit(): void {
     setTimeout(() => this.passwordInput.nativeElement.focus());
-    this.passwordInput.nativeElement.addEventListener('key', () => {
-
-    })
   };
 
   createForm():void{
@@ -81,14 +78,14 @@ export class PasswordResetFinalComponent implements OnInit, AfterViewInit{
     if(this.redefineForm.invalid) return;
 
     const {password} = this.redefineForm.value;
-    const id = this.extractIdFromToken(this.token);
+    const id = this.extractIdFromToken(this.token) as string;
 
     const payload = {password, id};
 
     this.authService.redefinePassword(payload, this.token).subscribe({
       next:() => {
 
-        if(this.authService.currentUser?.token) this.authService.clearStorage();
+        if(this.authService.token) this.authService.clearStorage();
 
         this.router.navigateByUrl('/login');
         this.toast.success("Senha modificada com sucesso!");
@@ -107,8 +104,7 @@ export class PasswordResetFinalComponent implements OnInit, AfterViewInit{
     try {
       const decoded = jwtDecode<JwtPayload>(token);
       return decoded.id ?? null;
-    } catch (e) {
-      console.error('Erro ao decodificar token', e);
+    } catch (err) {
       return null;
     };
 

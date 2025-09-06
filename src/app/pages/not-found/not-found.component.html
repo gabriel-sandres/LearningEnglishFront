@@ -7,7 +7,11 @@
       <h2 class="h4 text-secondary">Página não encontrada</h2>
       <p class="text-muted">A página que você procura não existe ou foi movida.</p>
 
-      <a class="btn btn-danger btn-lg mt-3" [routerLink]="prilege === 'admin' ? '/admin' : '/student'">
+      <a
+        class="btn btn-danger btn-lg mt-3"
+        [routerLink]="prilege === 'admin' ? '/admin' : '/student'"
+        id="link-retornar-a-home"
+      >
         Retornar à Home
       </a>
 

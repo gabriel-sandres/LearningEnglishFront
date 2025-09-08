@@ -1,3 +1,91 @@
 <app-layout>
-  <p>student-home works!</p>
+  <div class="main-container">
+
+    <div class="info-panels">
+
+      <mat-card class="info-card">
+        <mat-card-content>
+          <h3 class="info-title">CFER LEVEL - {{ user?.cefr || 'Sem nivel' }}</h3>
+          <p class="info-subtitle">{{ getFormattedDate() }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="info-card">
+        <mat-card-content>
+          <h3 class="info-title">Progresso: {{ progressPercentage }}%</h3>
+          <mat-progress-bar
+            mode="determinate"
+            [value]="progressPercentage"
+            class="progress-bar">
+          </mat-progress-bar>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="info-card">
+        <mat-card-content>
+          <h3 class="info-title">Desempenho</h3>
+          <div class="performance-stats">
+            <div class="stat-item">
+              <span class="stat-label">Acertos:</span>
+              <span class="stat-value">{{ correctAnswers }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Erros:</span>
+              <span class="stat-value">{{ wrongAnswers }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">{{ accuracyPercentage }}% Acertos</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="cards-container">
+      <mat-card class="card" (click)="navigateToGrammar()">
+        <mat-card-content>
+          <div class="card-content">
+            <mat-icon class="card-icon">description</mat-icon>
+            <h3>Grammar</h3>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="card" (click)="navigateToVocabulary()">
+        <mat-card-content>
+          <div class="card-content">
+            <mat-icon class="card-icon">menu_book</mat-icon>
+            <h3>Vocabulary</h3>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="card" (click)="navigateToTopics()">
+        <mat-card-content>
+          <div class="card-content">
+            <mat-icon class="card-icon">list</mat-icon>
+            <h3>Topics</h3>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="card" (click)="navigateToSchedule()">
+        <mat-card-content>
+          <div class="card-content">
+            <mat-icon class="card-icon">calendar_today</mat-icon>
+            <h3>Schedule</h3>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="card" (click)="navigateToQuestions()">
+        <mat-card-content>
+          <div class="card-content">
+            <mat-icon class="card-icon">help</mat-icon>
+            <h3>Questions</h3>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
 </app-layout>

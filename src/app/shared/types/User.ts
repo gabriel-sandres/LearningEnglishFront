@@ -22,6 +22,11 @@ export interface RedefinePasswordResponse{
   user: User
 };
 
+export interface GetAllUsersResponse{
+  message: string,
+  users: User[]
+};
+
 export interface User{
   id: string,
   name: string,

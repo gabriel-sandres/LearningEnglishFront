@@ -22,42 +22,46 @@
     <input matInput (keyup)="applyFilter($event)" placeholder="Type to search..." />
   </mat-form-field>
 
-  <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
-    <!-- Tabela do Angular Material, recebe dataSource e habilita sorting -->
+  <div class="table-scroll">
 
-    <ng-container *ngFor="let column of columnsToDisplay; trackBy: trackByFn" [matColumnDef]="column.key">
-      <!-- Define cada coluna dinamicamente -->
+      <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+        <!-- Tabela do Angular Material, recebe dataSource e habilita sorting -->
 
-      <th mat-header-cell *matHeaderCellDef mat-sort-header [id]="'header-' + column.key">
-        <!-- Cabeçalho da coluna, com suporte a ordenação -->
-        {{ column.label }}
-      </th>
+        <ng-container *ngFor="let column of columnsToDisplay; trackBy: trackByFn" [matColumnDef]="column.key">
+          <!-- Define cada coluna dinamicamente -->
 
-      <td mat-cell *matCellDef="let element" class="table-cell" [attr.data-col]="column.key">
-        <!-- Célula de dados: mostra o valor correspondente da chave -->
-        {{ element[column.key] }}
-      </td>
-    </ng-container>
+          <th mat-header-cell *matHeaderCellDef mat-sort-header [id]="'header-' + column.key">
+            <!-- Cabeçalho da coluna, com suporte a ordenação -->
+            {{ column.label }}
+          </th>
 
-    <!-- Coluna de ações -->
-    <ng-container matColumnDef="actions">
-      <th mat-header-cell *matHeaderCellDef id="header-actions"> Ações </th>
-      <td mat-cell *matCellDef="let element; index as i" class="table-actions">
-        <button mat-icon-button color="primary" (click)="onEdit(element)" [id]="'edit-' + i">
-          <mat-icon>edit</mat-icon>
-        </button>
-        <button mat-icon-button color="warn" (click)="onDelete(element)" [id]="'delete-' + i">
-          <mat-icon>delete</mat-icon>
-        </button>
-      </td>
-    </ng-container>
+          <td mat-cell *matCellDef="let element" class="table-cell" [attr.data-col]="column.key">
+            <!-- Célula de dados: mostra o valor correspondente da chave -->
+            {{ element[column.key] }}
+          </td>
+        </ng-container>
 
-    <tr mat-header-row *matHeaderRowDef="columnKeys.concat(['actions'])"></tr>
-    <!-- Linha do cabeçalho: junta todos os <th> das colunas definidas -->
+        <!-- Coluna de ações -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef id="header-actions"> Ações </th>
+          <td mat-cell *matCellDef="let element; index as i" class="table-actions">
+            <button mat-icon-button color="primary" (click)="onEdit(element)" [id]="'edit-' + i">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="onDelete(element)" [id]="'delete-' + i">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
 
-    <tr mat-row *matRowDef="let row; index as i; columns: columnKeys.concat(['actions'])" [id]="'row-' + i"></tr>
-    <!-- Linha de dados: para cada item do dataSource, monta um <tr> com os <td> -->
-  </table>
+        <tr mat-header-row *matHeaderRowDef="columnKeys.concat(['actions'])"></tr>
+        <!-- Linha do cabeçalho: junta todos os <th> das colunas definidas -->
+
+        <tr mat-row *matRowDef="let row; index as i; columns: columnKeys.concat(['actions'])" [id]="'row-' + i"></tr>
+        <!-- Linha de dados: para cada item do dataSource, monta um <tr> com os <td> -->
+      </table>
+
+  </div>
 
   <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
 </div>

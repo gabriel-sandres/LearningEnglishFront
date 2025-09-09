@@ -1,7 +1,7 @@
 import { Component, Input, ViewChild, OnDestroy, AfterViewInit, OnInit, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -11,6 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
+import { CustomPaginatorIntl } from '../../utils/custom-paginator-intl';
 
 export interface ColumnDef {
   key: string;
@@ -32,6 +33,9 @@ export interface ColumnDef {
     MatChipsModule,
     MatMenuModule,
     MatButtonModule,
+  ],
+  providers: [
+    { provide: MatPaginatorIntl, useFactory: CustomPaginatorIntl }
   ],
   templateUrl: './tabela-listagem.component.html',
   styleUrls: ['./tabela-listagem.component.scss']

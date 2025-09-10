@@ -12,11 +12,12 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { CustomPaginatorIntl } from '../../utils/custom-paginator-intl';
+import { MatExpansionModule } from '@angular/material/expansion';
 
 export interface ColumnDef {
   key: string;
   label: string;
-  visible?: boolean;
+  visible: boolean;
 };
 
 @Component({
@@ -33,6 +34,7 @@ export interface ColumnDef {
     MatChipsModule,
     MatMenuModule,
     MatButtonModule,
+    MatExpansionModule
   ],
   providers: [
     { provide: MatPaginatorIntl, useFactory: CustomPaginatorIntl }
@@ -67,52 +69,54 @@ export class TabelaListagemComponent<T extends Record<string, any>> implements O
         if (data && data.length > 0 && !this.displayedColumns) {
           this.autoColumns = Object.keys(data[0]).map(key => ({
             key,
-            label: key // default = nome cru
+            label: key, // default = nome cru,
+            visible: true
           }));
         }
       });
-  }
+  };
 
   ngAfterViewInit(): void {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
-  }
+  };
 
   get columnsToDisplay(): ColumnDef[] {
     return this.displayedColumns ?? this.autoColumns;
-  }
-
-  toggleColumnVisibility(column: ColumnDef) {
-    column.visible = !column.visible;
-  }
+  };
 
   get visibleColumns(): ColumnDef[] {
-    return this.displayedColumns.filter(c => c.visible !== false);
-  }
+    return this.displayedColumns.filter(c => c.visible);
+  };
 
   get columnKeys(): string[] {
     return this.visibleColumns.map(c => c.key);
-  }
+  };
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
     this.dataSource.filter = filterValue;
-  }
+  };
 
-  trackByFn(index: number, column: { key: string; label: string }): string {
-    return column.key; // chave única da coluna
-  }
+  toggleColumnVisibility(column: ColumnDef, selected: boolean) {
+    column.visible = selected;
+  };
+
+  trackByFn(index: number, column: ColumnDef): string {
+    return column.key || index.toString();
+  };
 
   onEdit(row: any) {
     this.edit.emit(row);
-  }
+  };
 
   onDelete(row: any) {
     this.delete.emit(row);
-  }
+  };
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
-  }
-}
+  };
+
+};

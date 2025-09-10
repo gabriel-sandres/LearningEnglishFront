@@ -1,30 +1,39 @@
 <div class="table-container">
 
-  <!-- Botão pai -->
-  <button mat-stroked-button color="primary" [matMenuTriggerFor]="columnsMenu">
-    Mostrar mais colunas
-  </button>
+  <!--  -->
+  <div class="d-flex justify-content-between align-items-center flex-column gap-3 gap-md-0 flex-md-row">
 
-  <!-- Menu com chips -->
-  <mat-menu #columnsMenu="matMenu">
-    <mat-chip-listbox aria-label="Colunas" class="px-2 py-2 d-flex flex-wrap gap-2">
-      <mat-chip-option
-        *ngFor="let column of displayedColumns"
-        [selected]="column.visible !== false"
-        (click)="toggleColumnVisibility(column)">
-        {{ column.label }}
-      </mat-chip-option>
-    </mat-chip-listbox>
-  </mat-menu>
+     <div class="left-side">
+       <mat-expansion-panel class="columns-panel">
+         <mat-expansion-panel-header>
+           <mat-panel-title> Mostrar mais colunas </mat-panel-title>
+         </mat-expansion-panel-header>
 
-  <mat-form-field>
-    <mat-label>Filter</mat-label>
-    <input matInput (keyup)="applyFilter($event)" placeholder="Type to search..." />
-  </mat-form-field>
+         <mat-chip-listbox aria-label="Colunas" multiple class="d-flex flex-wrap gap-2 p-2">
+           <mat-chip-option
+             *ngFor="let column of displayedColumns; trackBy: trackByFn; index as i"
+             [selected]="column.visible"
+             (selectionChange)="toggleColumnVisibility(column, $event.selected)"
+             [id]="'chip- ' + i"
+           >
+             {{ column.label }}
+           </mat-chip-option>
+         </mat-chip-listbox>
+       </mat-expansion-panel>
+     </div>
+
+     <div class="right-side">
+       <mat-form-field class="filter-field">
+         <mat-label>Filtro</mat-label>
+         <input matInput (keyup)="applyFilter($event)" placeholder="Buscar..." id="input-filter"/>
+       </mat-form-field>
+     </div>
+
+  </div>
 
   <div class="table-scroll">
 
-      <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+      <table mat-table [dataSource]="dataSource" matSort>
         <!-- Tabela do Angular Material, recebe dataSource e habilita sorting -->
 
         <ng-container *ngFor="let column of columnsToDisplay; trackBy: trackByFn" [matColumnDef]="column.key">

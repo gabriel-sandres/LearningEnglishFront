@@ -1,8 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
-import { map, Observable } from 'rxjs';
-import { GetAllUsersResponse, User } from '../../../../shared/types/User';
+import { BehaviorSubject, map, Observable, tap } from 'rxjs';
+import { GetAllUsersResponse, User, UserResponse } from '../../../../shared/types/User';
 
 @Injectable({
   providedIn: 'root'
@@ -13,16 +13,32 @@ export class UsersService {
   route = 'users'
   http = inject(HttpClient);
 
-  getAllUsers():Observable<User[]>{
-    return this.http.get<GetAllUsersResponse>(`${this.url}${this.route}/listarUsuarios`).pipe(
-      map(v => v.users)
-    );
+  private usersSubject = new BehaviorSubject<User[]>([])
+  public users$ = this.usersSubject.asObservable();
+
+  loadUsers(): void {
+    this.http.get<GetAllUsersResponse>(`${this.url}${this.route}/listarUsuarios`)
+      .pipe(map(res => res.users))
+      .subscribe(users => this.usersSubject.next(users));
   };
 
-  createUser(){};
+  /** Cria usuário (a implementar depois) */
+  createUser() {}
 
-  editUser(){};
+  /** Edita usuário (a implementar depois) */
+  editUser() {}
 
-  deleteUser(){};
+  /** Deleta usuário e atualiza o subject */
+  deleteUser(id: string): Observable<UserResponse> {
+    return this.http.request<UserResponse>('DELETE', `${this.url}${this.route}/deletarUsuario`, {
+      body: { id }
+    }).pipe(
+      tap(() => {
+        const current = this.usersSubject.value;
+        const updated = current.filter(user => user.id !== id);
+        this.usersSubject.next(updated);
+      })
+    );
+  };
 
 };

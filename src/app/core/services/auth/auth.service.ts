@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../../environments/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { BehaviorSubject, catchError, map, Observable, tap, throwError } from 'rxjs';
-import { RedefinePasswordResponse, User, UserLoginPayload, UserLoginResponse, UserRegisterPayload, UserRegisterResponse } from '../../../shared/types/User';
+import { User, UserLoginPayload, UserRegisterPayload, UserResponse } from '../../../shared/types/User';
 import { Router } from '@angular/router';
 import { ToasterService } from '../swal/toaster.service';
 
@@ -30,7 +30,7 @@ export class AuthService {
   };
 
   login(form: UserLoginPayload): Observable<User>{
-    return this.http.post<UserLoginResponse>(`${this.url}${this.route}/login`, form).pipe(
+    return this.http.post<UserResponse>(`${this.url}${this.route}/login`, form).pipe(
       map(res => res.user),
       tap(user => {
         if (user.token) {
@@ -51,8 +51,8 @@ export class AuthService {
     )
   };
 
-  register(form:UserRegisterPayload):Observable<UserRegisterResponse>{
-    return this.http.post<UserRegisterResponse>(`${this.url}${this.route}/cadastro`, form);
+  register(form:UserRegisterPayload):Observable<UserResponse>{
+    return this.http.post<UserResponse>(`${this.url}${this.route}/cadastro`, form);
   };
 
   loggedUser(): Observable<User> {
@@ -76,11 +76,11 @@ export class AuthService {
     return this.http.post<{message:string}>(`${this.url}${this.route}/recuperarSenha`, email);
   };
 
-  redefinePassword(obj:{id:string | null, password:string}, token:string | null): Observable<RedefinePasswordResponse>{
+  redefinePassword(obj:{id:string | null, password:string}, token:string | null): Observable<UserResponse>{
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
-    return this.http.post<RedefinePasswordResponse>(`${this.url}${this.route}/redefinirSenha`, obj, { headers });
+    return this.http.post<UserResponse>(`${this.url}${this.route}/redefinirSenha`, obj, { headers });
   };
 
   defineUserDestination():void{

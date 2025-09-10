@@ -22,4 +22,4 @@ export function CustomPaginatorIntl(): MatPaginatorIntl {
   };
 
   return paginatorIntl;
-}
+};

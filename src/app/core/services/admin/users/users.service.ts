@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, map, Observable, tap } from 'rxjs';
-import { GetAllUsersResponse, User, UserResponse } from '../../../../shared/types/User';
+import { GetAllUsersResponse, User, UserCreatePayload, UserRegisterPayload, UserResponse } from '../../../../shared/types/User';
 
 @Injectable({
   providedIn: 'root'
@@ -22,13 +22,14 @@ export class UsersService {
       .subscribe(users => this.usersSubject.next(users));
   };
 
-  /** Cria usuário (a implementar depois) */
-  createUser() {}
+  createUser(form: UserCreatePayload):Observable<UserResponse>{
+    return this.http.post<UserResponse>(`${this.url}${this.route}/cadastro`,form)
+  };
 
-  /** Edita usuário (a implementar depois) */
-  editUser() {}
+  editUser(form: UserRegisterPayload):Observable<UserResponse> {
+    return this.http.put<UserResponse>(`${this.url}${this.route}/atualizarUsuario`, form)
+  };
 
-  /** Deleta usuário e atualiza o subject */
   deleteUser(id: string): Observable<UserResponse> {
     return this.http.request<UserResponse>('DELETE', `${this.url}${this.route}/deletarUsuario`, {
       body: { id }

@@ -9,6 +9,14 @@ export interface UserLoginPayload{
   password: string,
 };
 
+export interface UserCreatePayload{
+  privilege?:string,
+  name:string,
+  email: string,
+  password: string,
+  cefr: string,
+};
+
 export interface GetAllUsersResponse{
   message: string,
   users: User[]

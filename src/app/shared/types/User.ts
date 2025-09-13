@@ -8,16 +8,13 @@ export interface UserLoginPayload{
   email: string,
   password: string,
 };
-export interface UserRegisterResponse{
+
+export interface GetAllUsersResponse{
   message: string,
-  user: User
-};
-export interface UserLoginResponse{
-  message: string,
-  user: User
+  users: User[]
 };
 
-export interface RedefinePasswordResponse{
+export interface UserResponse{
   message: string,
   user: User
 };

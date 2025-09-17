@@ -5,7 +5,8 @@
         <input class="search-input" type="text" [(ngModel)]="searchTerm" (input)="onSearch()" placeholder="Pesquisar questões...">
         <button class="search-button" (click)="onSearch()">Pesquisar</button>
       </div>
-      <div class="filters-container">
+      <!-- TODO: Adicionar filtros -->
+      <!-- <div class="filters-container">
         <select class="filter-select" [(ngModel)]="selectedFilters.cefr" (change)="onFilterChange()">
           <option value="">Todos os níveis CEFR</option>
           <option *ngFor="let level of cefrLevels" [value]="level">{{ level }}</option>
@@ -18,7 +19,7 @@
           <option value="">Todos os tipos</option>
           <option *ngFor="let t of questionTypes" [value]="t">{{ t }}</option>
         </select>
-      </div>
+      </div> -->
     </div>
 
     <div class="questions-container">
@@ -53,7 +54,6 @@
             </button>
             <div *ngIf="isAnswered(q.id!)" class="answer-feedback">
               <span [ngClass]="isCorrect(q.id!) ? 'correct-feedback' : 'incorrect-feedback'">
-                {{ isCorrect(q.id!) ? '✓ Correto!' : '✗ Incorreto' }}
               </span>
             </div>
           </div>

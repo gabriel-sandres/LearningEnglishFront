@@ -37,8 +37,9 @@ export class QuestoesService {
   }
 
   submitAnswer(questionId: string, selectedAnswer: 'A' | 'B' | 'C'): Observable<QuestionResponse> {
-    return this.http.post<QuestionResponse>(`${this.url}${this.route}/questions/${questionId}/answer`, {
-      selectedAnswer
+    return this.http.post<QuestionResponse>(`${this.url}${this.route}/responderQuestao`, {
+      questionId,
+      answer: selectedAnswer
     });
   }
 }

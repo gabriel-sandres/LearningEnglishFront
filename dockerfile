@@ -4,7 +4,6 @@ WORKDIR /usr/src/frontend
 
 COPY package*.json ./
 RUN npm install
-#RUN npx ng serve
 
 COPY . .
 

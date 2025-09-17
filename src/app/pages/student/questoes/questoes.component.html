@@ -1,3 +1,68 @@
 <app-layout>
-  <p>questoes works!</p>
+  <div class="questoes-container">
+    <div class="header-section">
+      <div class="search-container">
+        <input class="search-input" type="text" [(ngModel)]="searchTerm" (input)="onSearch()" placeholder="Pesquisar questões...">
+        <button class="search-button" (click)="onSearch()">Pesquisar</button>
+      </div>
+      <div class="filters-container">
+        <select class="filter-select" [(ngModel)]="selectedFilters.cefr" (change)="onFilterChange()">
+          <option value="">Todos os níveis CEFR</option>
+          <option *ngFor="let level of cefrLevels" [value]="level">{{ level }}</option>
+        </select>
+        <select class="filter-select" [(ngModel)]="selectedFilters.theme" (change)="onFilterChange()">
+          <option value="">Todos os temas</option>
+          <option *ngFor="let t of themes" [value]="t">{{ t }}</option>
+        </select>
+        <select class="filter-select" [(ngModel)]="selectedFilters.type" (change)="onFilterChange()">
+          <option value="">Todos os tipos</option>
+          <option *ngFor="let t of questionTypes" [value]="t">{{ t }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="questions-container">
+      <div *ngIf="loading" class="loading-message">Carregando questões...</div>
+      <div *ngIf="!loading && filteredQuestions.length === 0" class="no-questions">Nenhuma questão encontrada.</div>
+
+      <div *ngFor="let q of filteredQuestions; let i = index" class="question-card">
+        <div class="question-header">
+          <h3 class="question-title">Question {{ i + 1 }} - CEFR {{ q.cefr }} - {{ q.theme }} - {{ q.type.toUpperCase() }}</h3>
+        </div>
+        <div class="question-content">
+          <p class="question-text">{{ q.title }}</p>
+
+          <div class="options-container">
+            <div class="option" [ngClass]="getOptionClass(q, 'A')" (click)="selectAnswer(q.id!, 'A')">
+              <span class="option-letter">A</span>
+              <span class="option-text">{{ q.optionA }}</span>
+            </div>
+            <div class="option" [ngClass]="getOptionClass(q, 'B')" (click)="selectAnswer(q.id!, 'B')">
+              <span class="option-letter">B</span>
+              <span class="option-text">{{ q.optionB }}</span>
+            </div>
+            <div class="option" [ngClass]="getOptionClass(q, 'C')" (click)="selectAnswer(q.id!, 'C')">
+              <span class="option-letter">C</span>
+              <span class="option-text">{{ q.optionC }}</span>
+            </div>
+            <div *ngIf="q.optionD" class="option" [ngClass]="getOptionClass(q, 'D')" (click)="selectAnswer(q.id!, 'D')">
+              <span class="option-letter">D</span>
+              <span class="option-text">{{ q.optionD }}</span>
+            </div>
+          </div>
+
+          <div class="question-actions">
+            <button class="submit-button" (click)="submitAnswer(q)" [disabled]="!selectedAnswers[q.id!] || isAnswered(q.id!)">
+              {{ isAnswered(q.id!) ? 'Respondida' : 'Responder' }}
+            </button>
+            <div *ngIf="isAnswered(q.id!)" class="answer-feedback">
+              <span [ngClass]="isCorrect(q.id!) ? 'correct-feedback' : 'incorrect-feedback'">
+                {{ isCorrect(q.id!) ? '✓ Correto!' : '✗ Incorreto' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </app-layout>

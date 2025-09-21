@@ -15,8 +15,6 @@ Utilizar: mysql://root:root123@db:3306/learningEnglish
 ### 3- Criar arquivo docker-compose.yml
  Copiar para o arquivo :
  ```
- version: "3.9"
-
 services:
   db:
     image: mysql:8.0
@@ -72,9 +70,28 @@ services:
       - /usr/src/api/node_modules
     networks:
       - learningenglish-network
+  prisma-studio:
+    build:
+      context: ./LearningEnglish
+      dockerfile: Dockerfile
+    container_name: prisma-studio
+    command: sh -c "npx prisma generate && npx prisma studio --hostname 0.0.0.0 --port 5555"
+    ports:
+      - "5555:5555"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: "mysql://root:root123@db:3306/learningEnglish"
+    volumes:
+      - ./LearningEnglish:/api
+      - /api/node_modules
+    networks:
+      - learningenglish-network
+
 volumes:
   db_data:
-
+  
 networks:
   learningenglish-network:
     driver: bridge

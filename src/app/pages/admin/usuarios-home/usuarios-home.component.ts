@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { LayoutComponent } from "../../../shared/components/layout/layout.component";
 import { MatIconModule } from '@angular/material/icon';
 import { TabelaListagemComponent } from "../../../shared/components/tabela-listagem/tabela-listagem.component";

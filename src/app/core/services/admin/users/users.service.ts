@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, map, Observable, tap } from 'rxjs';
-import { GetAllUsersResponse, User, UserCreatePayload, UserRegisterPayload, UserResponse } from '../../../../shared/types/User';
+import { GetAllUsersResponse, User, UserCreatePayload, UserEditPayload, UserRegisterPayload, UserResponse } from '../../../../shared/types/User';
 
 @Injectable({
   providedIn: 'root'
@@ -23,10 +23,10 @@ export class UsersService {
   };
 
   createUser(form: UserCreatePayload):Observable<UserResponse>{
-    return this.http.post<UserResponse>(`${this.url}${this.route}/cadastro`,form)
+    return this.http.post<UserResponse>(`${this.url}admin/adminCadastro`,form)
   };
 
-  editUser(form: UserRegisterPayload):Observable<UserResponse> {
+  editUser(form: UserEditPayload):Observable<UserResponse> {
     return this.http.put<UserResponse>(`${this.url}${this.route}/atualizarUsuario`, form)
   };
 

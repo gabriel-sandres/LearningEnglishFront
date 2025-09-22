@@ -13,6 +13,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { hasFormError } from '../../../../shared/utils/hasFormError';
 import { ToasterService } from '../../../../core/services/swal/toaster.service';
+import { UserCreatePayload, UserEditPayload } from '../../../../shared/types/User';
 
 @Component({
   selector: 'app-trata-usuarios',
@@ -80,10 +81,13 @@ export class TrataUsuariosComponent implements OnInit, AfterViewInit{
 
   checkIfIsEdit(): void {
 
-
     if (this.user) {
       this.isEdit.set(true);
       this.userForm.patchValue(this.user);
+
+      this.userForm.get('password')?.disable();
+      this.userForm.get('confirmPassword')?.disable();
+      this.userForm.clearValidators();
 
       this.userForm.updateValueAndValidity();
     } else {
@@ -96,47 +100,50 @@ export class TrataUsuariosComponent implements OnInit, AfterViewInit{
 
     if(this.userForm.invalid) return;
 
-    const payload = this.formatPayload();
-
-    if(this.isEdit()){
-
-          payload.id = this.user.id;
-
-          this.usersService.editUser(payload).subscribe({
-            next:() => {
-              this.router.navigateByUrl('/admin/usuarios-home');
-              this.toast.success("Usuário editado com sucesso!");
-            },
-            error:(error) => {
-              this.toast.setTimerEnabled(false);
-              this.toast.error(error.error.message);
-            }
-          });
-
-    }else{
-
-        this.usersService.createUser(payload).subscribe({
-            next:() => {
-              this.router.navigateByUrl('/admin/usuarios-home');
-              this.toast.success("Criacão realizada com sucesso!");
-            },
-            error:(error) => {
-              this.toast.setTimerEnabled(false);
-              this.toast.error(error.error.message);
-            }
-        });
-
-    };
+    if(this.isEdit()) this.editUser();
+    else this.createUser();
 
   };
 
-  formatPayload(): any{
+  formatPayload(): any {
 
-      const formValue = this.userForm.getRawValue();
-      const {confirmPassword, ...payload} = formValue;
+    const formValue = this.userForm.getRawValue();
+    const {confirmPassword, ...payload} = formValue;
 
-      return payload as any;
-    };
+    return payload ;
+  };
+
+  createUser():void{
+     let payload = this.formatPayload() as UserCreatePayload;
+
+      this.usersService.createUser(payload).subscribe({
+          next:() => {
+            this.router.navigateByUrl('/admin/usuarios-home');
+            this.toast.success("Criacão realizada com sucesso!");
+          },
+          error:(error) => {
+            this.toast.setTimerEnabled(false);
+            this.toast.error(error.error.message);
+          }
+      });
+  };
+
+  editUser():void{
+    let payload = this.formatPayload() as UserEditPayload;
+    let {password,...payloadFinal} = payload
+    payloadFinal.id = this.user.id;
+
+      this.usersService.editUser(payloadFinal).subscribe({
+        next:() => {
+          this.router.navigateByUrl('/admin/usuarios-home');
+          this.toast.success("Usuário editado com sucesso!");
+        },
+        error:(error) => {
+          this.toast.setTimerEnabled(false);
+          this.toast.error(error.error.message);
+        }
+    });
+  };
 
   changeVisibility(event: MouseEvent, whichOne:string): void {
     whichOne === 'left' ? this.hideLeft.update(value => !value) : this.hideRight.update(value => !value);

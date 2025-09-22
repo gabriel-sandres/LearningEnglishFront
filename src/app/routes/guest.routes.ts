@@ -1,8 +1,13 @@
 import { Routes } from '@angular/router';
 import { guestOnlyGuard } from '../core/guards/guestOnlyGuard/guestOnlyGuard.guard';
 import { LoginComponent } from '../pages/guest/login/login.component';
+import { GuestHomeComponent } from '../pages/guest/guest-home/guest-home.component';
 
 export const guestRoutes: Routes = [
+  {
+    path:'home',
+    component: GuestHomeComponent
+  },
   {
     path: 'login',
     component: LoginComponent,

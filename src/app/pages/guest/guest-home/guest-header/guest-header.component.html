@@ -1,0 +1,29 @@
+<header class="d-flex justify-content-between px-4 py-2 shadow-sm">
+
+      <div class="">
+          <img src="assets/img/LogoReduzida.png" alt="Logo" width="70px" height="auto">
+      </div>
+
+      <div class="d-flex gap-2">
+
+        <button
+          (click)="redirecLogin()"
+          class="btn btn-info"
+          id="button-redirect-login"
+          type="button"
+        >
+          LOGIN
+        </button>
+
+        <button
+          (click)="redirectRegister()"
+          class="btn btn-danger"
+          id="button-redirect-register"
+          type="button"
+        >
+          CADASTRO
+        </button>
+
+      </div>
+
+</header>

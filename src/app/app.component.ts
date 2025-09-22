@@ -25,8 +25,8 @@ export class AppComponent{
 
  router = inject(Router);
 
- headerExcludedRoutes:string[] = ["/login","/register","/not-found", "/password-reset", "/student/cronograma", "/password-reset-final"];
- footerExcludedRoutes:string[] = ["/login","/register","/not-found", "/password-reset", "/student/cronograma", "/password-reset-final"];
+ headerExcludedRoutes:string[] = ["/home", "/login","/register","/not-found", "/password-reset", "/student/cronograma", "/password-reset-final"];
+ footerExcludedRoutes:string[] = ["/home", "/login","/register","/not-found", "/password-reset", "/student/cronograma", "/password-reset-final"];
 
  readonly url$ = this.router.events.pipe(
     filter((e): e is NavigationEnd => e instanceof NavigationEnd),

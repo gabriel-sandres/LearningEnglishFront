@@ -58,7 +58,7 @@
   justify-content: center;
   flex: 1 1 0;
   height: 42px;
-  padding: 0 24px 0 44px;
+  padding: 0 24px;
   border-radius: 9999px;
   font-size: 16px;
   font-weight: 500;
@@ -73,31 +73,7 @@
   }
 }
 
-.topic-number {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  background-color: #FFC107; /* amarelo */
-  border-radius: 50%;
-  font-size: 14px;
-  font-weight: 600;
-  color: #ffffff;
-  border: none;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.topic-text {
-  font-size: 16px;
-  font-weight: 500;
-  color: #000000;
-  text-align: center;
-  width: 100%;
-}
+/* removed circle and text styles - now using simple button text */
 
 // Responsividade
 @media (max-width: 768px) {

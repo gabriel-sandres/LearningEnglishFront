@@ -37,7 +37,9 @@ export class AppComponent{
   );
 
   private matches(url: string, route: string) {
-    return url === route || url.startsWith(route + '/');
+    // Remove query parameters for comparison
+    const urlWithoutQuery = url.split('?')[0];
+    return urlWithoutQuery === route || urlWithoutQuery.startsWith(route + '/');
   }
 
   readonly isAdmin$ = this.url$.pipe(

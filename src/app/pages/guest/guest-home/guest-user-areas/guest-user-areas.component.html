@@ -1,0 +1,43 @@
+<section class="user-areas section">
+  <div class="container-width">
+    <div class="section__header">
+      <h2 class="section__title">Áreas de <span class="primary">Acesso</span></h2>
+      <p class="section__subtitle">
+        Plataforma dedicada tanto para estudantes quanto para administradores, com funcionalidades específicas para cada perfil.
+      </p>
+    </div>
+
+    <div class="user-areas__grid">
+      <article class="area-card" *ngFor="let area of areas">
+        <div class="area-card__header">
+          <img [src]="area.image" [alt]="area.title" loading="lazy" />
+          <div class="area-card__overlay" [class.area-card__overlay--accent]="area.accent === 'accent'"></div>
+          <div class="area-card__header-content">
+            <span class="area-card__icon" [class.area-card__icon--accent]="area.accent === 'accent'">
+              <ng-container [ngSwitch]="area.icon">
+                <svg *ngSwitchCase="'graduation'" viewBox="0 0 24 24"><path d="m22 10-10-5L2 10l10 5 10-5Z"/><path d="M6 12v5"/><path d="M18 12v5"/><path d="M6 17l6 3 6-3"/></svg>
+                <svg *ngSwitchCase="'settings'" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.06A1.65 1.65 0 0 0 9 4.6V4a2 2 0 1 1 4 0v.09c0 .69.4 1.31 1 1.6h.06a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.06c.29.6.91 1 1.6 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              </ng-container>
+            </span>
+            <h3>{{ area.title }}</h3>
+            <p>{{ area.description }}</p>
+          </div>
+        </div>
+
+        <div class="area-card__body">
+          <ul>
+            <li *ngFor="let item of area.items">
+              <span class="bullet" [class.bullet--accent]="area.accent === 'accent'"></span>
+              <span>{{ item }}</span>
+            </li>
+          </ul>
+          <button type="button" class="btn" [class.btn--accent]="area.accent === 'accent'">
+            {{ area.cta }}
+            <span aria-hidden="true" class="btn__icon">?</span>
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+

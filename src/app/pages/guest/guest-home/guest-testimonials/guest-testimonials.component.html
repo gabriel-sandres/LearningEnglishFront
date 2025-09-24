@@ -1,0 +1,39 @@
+<section class="testimonials section">
+  <div class="container-width">
+    <div class="section__header">
+      <h2 class="section__title">O que nossos <span class="primary">estudantes</span> dizem</h2>
+      <p class="section__subtitle">
+        Histórias reais de pessoas que transformaram seu inglês com nossa plataforma.
+      </p>
+    </div>
+
+    <div class="testimonials__grid">
+      <article class="testimonial-card" *ngFor="let testimonial of testimonials">
+        <div class="testimonial-card__quote">“</div>
+        <div class="testimonial-card__stars" aria-label="Avaliação 5 de 5">
+          <span *ngFor="let star of [].constructor(testimonial.rating)">?</span>
+        </div>
+        <blockquote class="testimonial-card__content">{{ testimonial.content }}</blockquote>
+        <div class="testimonial-card__footer">
+          <div>
+            <p class="testimonial-card__name">{{ testimonial.name }}</p>
+            <p class="testimonial-card__role">{{ testimonial.role }}</p>
+          </div>
+          <div class="testimonial-card__evolution">
+            <span class="label">Evolução</span>
+            <span class="value">{{ testimonial.level }}</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="testimonials__cta">
+      <p>Junte-se a centenas de estudantes que já transformaram seu inglês!</p>
+      <div class="testimonials__avatars">
+        <span class="avatar" *ngFor="let initial of studentInitials">{{ initial }}</span>
+        <span class="count">+500 estudantes ativos</span>
+      </div>
+    </div>
+  </div>
+</section>
+

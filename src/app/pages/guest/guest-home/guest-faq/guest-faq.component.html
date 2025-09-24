@@ -1,0 +1,45 @@
+<section class="faq section" id="faq">
+  <div class="container-width">
+    <div class="section__header">
+      <h2 class="section__title">Perguntas <span class="primary">Frequentes</span></h2>
+      <p class="section__subtitle">
+        Tire suas dúvidas sobre nossa plataforma e comece sua jornada no inglês com total confiança.
+      </p>
+    </div>
+
+    <div class="faq__list" role="list">
+      <article
+        class="faq-item"
+        *ngFor="let faq of faqs; let i = index"
+        [class.faq-item--active]="activeIndex === i"
+      >
+        <h3>
+          <button
+            type="button"
+            class="faq-item__trigger"
+            (click)="toggle(i)"
+            [attr.aria-expanded]="activeIndex === i"
+            [attr.aria-controls]="'faq-panel-' + i"
+          >
+            {{ faq.question }}
+            <span class="faq-item__icon" aria-hidden="true">{{ activeIndex === i ? '-' : '+' }}</span>
+          </button>
+        </h3>
+        <div
+          class="faq-item__content"
+          [id]="'faq-panel-' + i"
+          role="region"
+          [attr.aria-hidden]="activeIndex !== i"
+        >
+          <p>{{ faq.answer }}</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="faq__help">
+      <p>Ainda tem dúvidas?</p>
+      <a href="#contato">Entre em contato conosco ?</a>
+    </div>
+  </div>
+</section>
+

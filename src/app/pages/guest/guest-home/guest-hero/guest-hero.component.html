@@ -1,0 +1,44 @@
+<section id="inicio" class="hero">
+  <div class="container-width">
+    <div class="hero__grid">
+      <div class="hero__content">
+        <h1 class="hero__title">
+          Aprenda inglês de forma
+          <span class="accent">organizada</span>,
+          <span class="primary">gratuita</span> e no seu ritmo
+        </h1>
+        <p class="hero__description">
+          Plataforma completa com curadoria de conteúdos, exercícios interativos e acompanhamento de progresso para todos os níveis CEFR.
+        </p>
+
+        <div class="hero__actions">
+          <button type="button" class="btn btn--accent" aria-label="Cadastre-se gratuitamente">
+            Cadastre-se Gratuitamente
+            <span aria-hidden="true" class="btn__icon">?</span>
+          </button>
+          <button type="button" class="btn btn--outline" aria-label="Ver demonstração">
+            <span aria-hidden="true" class="btn__icon btn__icon--left">?</span>
+            Ver Demonstração
+          </button>
+        </div>
+
+        <div class="hero__stats" aria-label="Indicadores da plataforma">
+          <div class="hero__stat" *ngFor="let stat of stats">
+            <span class="hero__stat-value">{{ stat.value }}</span>
+            <span class="hero__stat-label">{{ stat.label }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__image">
+        <img
+          src="assets/landing/hero-illustration.jpg"
+          alt="Estudante utilizando plataforma de inglês"
+          loading="lazy"
+        />
+        <div class="hero__glow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+

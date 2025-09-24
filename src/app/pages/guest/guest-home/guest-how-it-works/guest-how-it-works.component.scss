@@ -1,0 +1,184 @@
+:host {
+  display: block;
+}
+
+.container-width {
+  width: min(1180px, 92vw);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: 6rem 0;
+}
+
+.section__header {
+  text-align: center;
+  max-width: 52rem;
+  margin: 0 auto 4rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.section__title {
+  font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+  font-family: var(--pop, 'Poppins', sans-serif);
+  color: #12163c;
+  font-weight: 700;
+}
+
+.section__title .primary {
+  color: #265dff;
+}
+
+.section__subtitle {
+  font-size: 1.1rem;
+  color: #4d5682;
+  line-height: 1.7;
+}
+
+.how-it-works__stack {
+  display: grid;
+  gap: 2rem;
+}
+
+.how-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  border-radius: 28px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 24px 48px rgba(18, 22, 60, 0.08);
+  border: 1px solid rgba(38, 93, 255, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.how-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 32px 60px rgba(18, 22, 60, 0.12);
+}
+
+.how-card--reverse {
+  direction: rtl;
+}
+
+.how-card--reverse .how-card__content,
+.how-card--reverse .how-card__visual {
+  direction: ltr;
+}
+
+.how-card__content {
+  padding: 3rem;
+  display: grid;
+  gap: 1.5rem;
+  align-content: center;
+}
+
+.how-card__heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.how-card__badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #265dff, #517eff);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.how-card__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(38, 93, 255, 0.12), rgba(38, 93, 255, 0.05));
+  color: #265dff;
+}
+
+.how-card__icon--accent {
+  background: linear-gradient(135deg, rgba(255, 70, 91, 0.14), rgba(255, 70, 91, 0.06));
+  color: #ff5b6b;
+}
+
+.how-card__icon svg,
+.how-card__orb svg {
+  width: 32px;
+  height: 32px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.how-card__title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #12163c;
+}
+
+.how-card__description {
+  color: #4d5682;
+  line-height: 1.6;
+}
+
+.how-card__visual {
+  position: relative;
+  background: linear-gradient(135deg, rgba(38, 93, 255, 0.08), rgba(255, 70, 91, 0.05));
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+}
+
+.how-card__orb {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(38, 93, 255, 0.18), rgba(38, 93, 255, 0.08));
+  color: #265dff;
+  display: grid;
+  place-items: center;
+  animation: float 6s ease-in-out infinite;
+}
+
+.how-card__orb--accent {
+  background: linear-gradient(135deg, rgba(255, 70, 91, 0.22), rgba(255, 70, 91, 0.1));
+  color: #ff5b6b;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 768px) {
+  .container-width {
+    padding: 0 1.25rem;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+
+  .how-card__content {
+    padding: 2.25rem;
+  }
+
+  .how-card {
+    grid-template-columns: 1fr;
+  }
+
+  .how-card--reverse {
+    direction: ltr;
+  }
+}
+

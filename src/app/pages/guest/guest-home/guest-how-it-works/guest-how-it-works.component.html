@@ -1,0 +1,49 @@
+<section id="como-funciona" class="how-it-works section">
+  <div class="container-width">
+    <div class="section__header">
+      <h2 class="section__title">Como <span class="primary">funciona</span>?</h2>
+      <p class="section__subtitle">
+        Em apenas 5 passos simples, você estará no caminho certo para dominar o inglês de forma organizada e eficiente.
+      </p>
+    </div>
+
+    <div class="how-it-works__stack">
+      <article
+        class="how-card"
+        *ngFor="let step of steps; let i = index"
+        [class.how-card--reverse]="i % 2 === 1"
+      >
+        <div class="how-card__content">
+          <div class="how-card__heading">
+            <span class="how-card__badge">{{ step.step }}</span>
+            <span class="how-card__icon" [class.how-card__icon--accent]="i % 2 === 1">
+              <ng-container [ngSwitch]="step.icon">
+                <svg *ngSwitchCase="'user'" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6"/><path d="M23 11h-6"/></svg>
+                <svg *ngSwitchCase="'settings'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.06A1.65 1.65 0 0 0 9 4.6V4a2 2 0 1 1 4 0v.09c0 .69.4 1.31 1 1.6h.06a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.06c.29.6.91 1 1.6 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                <svg *ngSwitchCase="'play'" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                <svg *ngSwitchCase="'pen'" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 21 1-4 9.1-9.1a2.1 2.1 0 0 0-3-3L9 14l-4 1 1-4 8.1-8.1"/><path d="m7 17 4 4"/></svg>
+                <svg *ngSwitchCase="'chart'" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 13h4v5H7z"/><path d="M15 6h4v12h-4z"/></svg>
+              </ng-container>
+            </span>
+          </div>
+
+          <h3 class="how-card__title">{{ step.title }}</h3>
+          <p class="how-card__description">{{ step.description }}</p>
+        </div>
+
+        <div class="how-card__visual" aria-hidden="true">
+          <div class="how-card__orb" [class.how-card__orb--accent]="i % 2 === 1">
+            <ng-container [ngSwitch]="step.icon">
+              <svg *ngSwitchCase="'user'" viewBox="0 0 24 24"><path d="M18 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>
+              <svg *ngSwitchCase="'settings'" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.06A1.65 1.65 0 0 0 9 4.6V4a2 2 0 1 1 4 0v.09c0 .69.4 1.31 1 1.6h.06a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.06c.29.6.91 1 1.6 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              <svg *ngSwitchCase="'play'" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <svg *ngSwitchCase="'pen'" viewBox="0 0 24 24"><path d="m11 21 1-4 9.1-9.1a2.1 2.1 0 0 0-3-3L9 14l-4 1 1-4 8.1-8.1"/><path d="m7 17 4 4"/></svg>
+              <svg *ngSwitchCase="'chart'" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 13h4v5H7z"/><path d="M15 6h4v12h-4z"/></svg>
+            </ng-container>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+

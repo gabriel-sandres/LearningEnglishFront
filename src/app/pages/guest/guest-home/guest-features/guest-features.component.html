@@ -1,0 +1,30 @@
+<section id="funcionalidades" class="features section">
+  <div class="container-width">
+    <div class="section__header">
+      <h2 class="section__title">
+        Por que escolher o <span class="primary">Inglês em Foco</span>?
+      </h2>
+      <p class="section__subtitle">
+        Nossa plataforma oferece uma experiência completa e organizada para seu aprendizado de inglês, com metodologia comprovada e 100% gratuita.
+      </p>
+    </div>
+
+    <div class="features__grid">
+      <article class="feature-card" *ngFor="let feature of features">
+        <div class="feature-card__icon" [class.feature-card__icon--accent]="feature.accent === 'accent'">
+          <ng-container [ngSwitch]="feature.icon">
+            <svg *ngSwitchCase="'book'" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a2 2 0 0 1 2-2h12v18H8a2 2 0 0 0-2 2H4V4Z"/><path d="M6 4a2 2 0 0 1 2 2v14"/></svg>
+            <svg *ngSwitchCase="'target'" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-9.5 9.5"/><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            <svg *ngSwitchCase="'calendar'" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            <svg *ngSwitchCase="'trend'" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <svg *ngSwitchCase="'users'" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6"/><path d="M23 11h-6"/></svg>
+            <svg *ngSwitchCase="'award'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="m15.477 12.89 1.38 7.46L12 17.77l-4.857 2.58 1.38-7.46"/></svg>
+          </ng-container>
+        </div>
+        <h3 class="feature-card__title">{{ feature.title }}</h3>
+        <p class="feature-card__description">{{ feature.description }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+

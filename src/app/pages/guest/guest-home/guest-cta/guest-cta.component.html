@@ -1,0 +1,35 @@
+<section class="cta section">
+  <div class="container-width">
+    <div class="cta__box">
+      <h2>Transforme seu inglês <span>hoje mesmo!</span></h2>
+      <p>
+        Crie sua conta gratuita agora e comece a organizar seus estudos de inglês com metodologia acadêmica comprovada.
+      </p>
+
+      <ul class="cta__benefits">
+        <li *ngFor="let benefit of benefits">
+          <span aria-hidden="true">?</span>
+          <span>{{ benefit }}</span>
+        </li>
+      </ul>
+
+      <div class="cta__actions">
+        <button type="button" class="btn btn--primary">
+          Cadastrar Gratuitamente
+          <span class="btn__icon" aria-hidden="true">?</span>
+        </button>
+        <button type="button" class="btn btn--ghost">
+          Já tenho conta - Login
+        </button>
+      </div>
+
+      <div class="cta__indicators">
+        <div class="indicator" *ngFor="let indicator of indicators">
+          <span class="indicator__value">{{ indicator.value }}</span>
+          <span class="indicator__label">{{ indicator.label }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

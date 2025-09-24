@@ -1,5 +1,21 @@
-section{
-  height: 100%;
-  background-color: white !important;
-  color: black;
+:host {
+  display: block;
+  background: #f8faff;
+  color: #12163c;
 }
+
+.guest-home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f8faff;
+  color: #12163c;
+  font-family: var(--pop, 'Poppins', sans-serif);
+}
+
+main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+

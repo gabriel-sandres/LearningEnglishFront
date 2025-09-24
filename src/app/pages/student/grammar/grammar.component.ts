@@ -59,8 +59,7 @@ export class GrammarComponent implements OnInit {
   }
 
   navigateToTopic(topicId: string) {
-    console.log('Navigate to topic:', topicId);
-    // Implementar navegação para tópico específico
+    this.router.navigate([`/student/videos`], { queryParams: { topic: topicId } });
   }
 
   navigateBack() {

@@ -30,9 +30,9 @@ export class VideosComponent implements OnInit {
 
   getVideoIdForTopic(topic: string | null): string {
     switch (topic) {
-      case 'present-simple': return '2eebptXfEvw';
-      case 'pronouns': return 'SCZgS3rRbcI';
-      case 'articles': return 'i4S76uM3sPU';
+      case 'present-simple': return 'Bf-oSV3sx_0';
+      case 'pronouns': return '8x4-yfS8GYs';
+      case 'articles': return 'viL0pUYQnmM';
       default: return 'dQw4w9WgXcQ';
     }
   }

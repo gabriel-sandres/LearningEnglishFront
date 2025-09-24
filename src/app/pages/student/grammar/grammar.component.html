@@ -1,3 +1,25 @@
 <app-layout>
-  <p>grammar works!</p>
+  <div class="main-container">
+    <div class="section-header">
+      <button mat-button class="back-button" (click)="navigateBack()">
+        <mat-icon>arrow_back</mat-icon>
+        Voltar
+      </button>
+      <h1 class="section-title">Grammar</h1>
+    </div>
+
+    <div class="topics-container">
+      <button mat-raised-button class="topic-button" (click)="navigateToTopic('present-simple')">
+        Present Simple
+      </button>
+
+      <button mat-raised-button class="topic-button" (click)="navigateToTopic('pronouns')">
+        Pronouns
+      </button>
+
+      <button mat-raised-button class="topic-button" (click)="navigateToTopic('articles')">
+        Articles
+      </button>
+    </div>
+  </div>
 </app-layout>
